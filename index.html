@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Spinwell</title>
+<style>
+html,body{height:100%;margin:0;background:#0b1a26;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;color:#a3bbc7;font:600 16px system-ui,sans-serif}
+canvas{display:block;height:100dvh;width:min(100vw,75dvh);touch-action:none;outline:none}
+#load{position:fixed;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load">Loading…</div>
+<script src="Build/Spinwell-web.loader.js?v=20261218-235552"></script>
+<script>
+const load=document.getElementById('load');
+createUnityInstance(document.getElementById('unity-canvas'),{
+  dataUrl:'Build/Spinwell-web.data?v=20261218-235552',frameworkUrl:'Build/Spinwell-web.framework.js?v=20261218-235552',
+  codeUrl:'Build/Spinwell-web.wasm?v=20261218-235552',
+  companyName:"FishBoy Games Studios",productName:"Spinwell",productVersion:"0.1.0"
+},p=>load.textContent='Loading '+Math.round(p*100)+'%').then(i=>{window.unityInstance=i;load.remove();},e=>load.textContent='Could not start: '+e);
+</script>
+</body>
+</html>
