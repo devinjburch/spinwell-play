@@ -14,12 +14,12 @@ canvas{display:block;height:100dvh;width:min(100vw,75dvh);touch-action:none;outl
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load">Loading…</div>
-<script src="Build/Spinwell-web.loader.js?v=20261219-233823"></script>
+<script src="Build/Spinwell-web.loader.js?v=20261219-235914"></script>
 <script>
 const load=document.getElementById('load');
 createUnityInstance(document.getElementById('unity-canvas'),{
-  dataUrl:'Build/Spinwell-web.data?v=20261219-233823',frameworkUrl:'Build/Spinwell-web.framework.js?v=20261219-233823',
-  codeUrl:'Build/Spinwell-web.wasm?v=20261219-233823',
+  dataUrl:'Build/Spinwell-web.data?v=20261219-235914',frameworkUrl:'Build/Spinwell-web.framework.js?v=20261219-235914',
+  codeUrl:'Build/Spinwell-web.wasm?v=20261219-235914',
   companyName:"FishBoy Games Studios",productName:"Spinwell",productVersion:"0.1.0"
 },p=>load.textContent='Loading '+Math.round(p*100)+'%').then(i=>{window.unityInstance=i;load.remove();},e=>load.textContent='Could not start: '+e);
 </script>
